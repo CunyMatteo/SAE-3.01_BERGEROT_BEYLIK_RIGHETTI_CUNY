@@ -10,5 +10,9 @@ public class Classe {
     public List<Attribut> listeAttribut = new ArrayList<>();
     public List<Methode> listeMethode = new ArrayList<>();
 
+    public void ajouterAttirbut(Attribut atb){
+        listeAttribut.add(atb);
+    }
+
 
 }
