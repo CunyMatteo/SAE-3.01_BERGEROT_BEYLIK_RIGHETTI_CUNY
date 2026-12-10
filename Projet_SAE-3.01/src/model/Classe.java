@@ -1,0 +1,14 @@
+package model;
+
+import java.util.ArrayList;
+
+public class Classe {
+
+    public String nom;
+    public String nature;
+    public String visibilite;
+    public List<Attribut> listeAttribut = new ArrayList<>();
+    public List<Methode> listeMethode = new ArrayList<>();
+
+
+}
