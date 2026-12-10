@@ -14,5 +14,9 @@ public class Classe {
         listeAttribut.add(atb);
     }
 
+    public void ajouterMethode(Methode mtd){
+        listeMethode.add(mtd);
+    }
+
 
 }
