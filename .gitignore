@@ -1,0 +1,25 @@
+# Fichiers compilés et artefacts de build
+*.class
+*.jar
+*.war
+*.ear
+bin/
+out/
+target/
+build/
+
+# IDE / éditeurs
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Fichiers système et temporaires
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*~
