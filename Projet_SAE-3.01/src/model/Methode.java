@@ -23,8 +23,8 @@ public class Methode {
         this.nature = nature;
         this.type = type;
         this.nom = nom;
-        if (!listeParam.isEmpty()){
-            this.listeParams = listeParam;
+        if (listeParam != null && !listeParam.isEmpty()) {
+            this.listeParams.addAll(listeParam);
         }
     }
 }
