@@ -18,7 +18,7 @@ public class Classe {
         this.nom = nom;
     }
 
-    public void ajouterAttirbut(Attribut atb){
+    public void ajouterAttribut(Attribut atb){
         listeAttribut.add(atb);
     }
 
