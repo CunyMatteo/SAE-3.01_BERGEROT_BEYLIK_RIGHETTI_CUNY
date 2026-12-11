@@ -5,11 +5,11 @@ import java.util.List;
 
 public class Methode {
 
-    public String visibilite;
-    public String nature;
-    public String type;
-    public String nom;
-    public List<Parametre> listeParams = new ArrayList<>();
+    private String visibilite;
+    private String nature;
+    private String type;
+    private String nom;
+    private List<Parametre> listeParams = new ArrayList<>();
 
     public Methode(String visibilite, String nature, String type, String nom){
         this.visibilite = visibilite;
