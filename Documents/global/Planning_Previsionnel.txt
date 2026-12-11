@@ -1,0 +1,29 @@
+Itération 1: 
+Analyse & relations	
+F01, F02
+Finaliser le Main de F02, stabiliser le modèle Classe / Relation et le rapport d'itération.
+
+Itération 2:	
+Maquette JavaFX & affichage initial	
+F03 (+ base UI)	Poser la fenêtre JavaFX simple, générer et afficher les boîtes de classes et les liens de base.
+
+Itération 3:	
+Manipulation & filtres d'affichage	
+F04, F05	
+Déplacer les classes à la souris/coordonnées et afficher/masquer une classe sur le diagramme.
+
+Itération 4:	
+Détails visuels & hiérarchie	
+F06, F07	
+Afficher/masquer attributs, méthodes, constructeurs, ainsi que parents et interfaces.
+
+Itération 5:	
+Export	
+F10, F11, F12, F13	
+Exporter en image, exporter en source PlantUML, exporter le rendu compilé et prévisualiser.
+
+Itération 6:	
+Édition du modèle & finitions	
+F08, F09	
+Ajouter, modifier, supprimer des classes, attributs ou méthodes, puis corriger les bugs finaux.
+

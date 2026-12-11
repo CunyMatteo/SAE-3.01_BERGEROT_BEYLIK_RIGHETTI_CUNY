@@ -1,0 +1,11 @@
+Objectif au début de l'itération:
+
+Mettre en place la première version visuelle du diagramme avec une maquette JavaFX sobre en s'appuyant sur les classes et relations produites par l'analyse (F01 / F02).
+Organiser le travail à 4 sur Git et le Trello pour poser une base d'affichage claire sans se perdre dans des fioritures graphiques avant la suite.
+
+Fonctionnalités visées:
+
+F03 (Générer et afficher le diagramme) :
+structurer la génération des éléments du diagramme (boîtes de classes et liens de relations) à partir des objets du modèle (Classe, Relation).
+Mettre en place une maquette / fenêtre JavaFX simple pour afficher les classes et leurs relations de base à l'écran,
+connecter l'analyse du package (PackageAnalyse) à l'affichage pour vérifier le rendu de bout en bout.

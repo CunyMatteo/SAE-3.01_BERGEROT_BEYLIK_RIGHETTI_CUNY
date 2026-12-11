@@ -1,0 +1,13 @@
+Partie 1 - Chargement et introspection (F01)
+1.1 – Valider les entrées (chemin du dossier de classes et nomPackage) dans PackageImporter (fait)
+1.2 - Charger les Class<?> du package via URLClassLoader dans PackageImporter.chargerClasses(...) (fait)
+1.3 - Extraire les informations d'une Class<?> dans IntrospecteurClasse.analyserClasse(Class<?>) : nom, nature, visibilité, attributs, constructeurs, méthodes et leurs paramètres
+1.4 - Remplir les objets du model (Classe, Attribut, Constructeur, Methode, Parametre) et les regrouper dans PackageAnalyse
+1.5 - Créer un Main de test pour lancer le flux F01 et afficher le résultat dans la console
+
+Partie 2 — Détection des relations (F02)
+2.1 - Ajouter les classes Relation (abstraite), Heritage, Implementation et Association dans le model
+2.2 - Détecter l'héritage (getSuperclass()) et l'implémentation (getInterfaces()) dans DetecteurRelations
+2.3 - Détecter les associations via les types des attributs (getDeclaredFields()) et vérifier les classes cibles dans PackageAnalyse
+2.4 - Rattacher les relations créées aux Classe et à PackageAnalyse, puis les afficher en console dans Main
+2.5 - Afficher les relations détectées dans Main

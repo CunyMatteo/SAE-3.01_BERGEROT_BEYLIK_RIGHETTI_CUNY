@@ -1,0 +1,19 @@
+Rapport d'itération — F01 & F02
+1. Objectif au début de l'itération
+Consolidations et continuité sur la base F01 (introspection et modélisation des classes) puis mise en place de la F02 (détection des relations entre classes : héritage, implémentation, association).
+Synchroniser les branches Git (iteration1 / f02) et garder la documentation / le Trello à jour avec l'équipe.
+
+2. Fonctionnalités visées
+F01 (Base introspection & modèle) :
+charger/importer les classes d'un package et les inspecter (IntrospecteurClasse),
+construire les objets du modèle (Classe, attributs/méthodes selon votre modèle) et structurer l'analyse (PackageAnalyse).
+F02 (Détection des relations) :
+modéliser Relation et ses sous-classes Heritage, Implementation et Association (source et cible de type Classe),
+détecter l'héritage (getSuperclass() sans null ni Object.class), les implémentations (getInterfaces()) et les associations (getDeclaredFields() sans les champs synthétiques) via DetecteurRelation,
+intégrer la détection et la tester dans un Main dédié à la F02.
+
+3. Ce qu'on a réussi à faire
+Côté F01 : mise en place et consolidation de l'introspection des classes, de la création des objets du modèle et de l'analyse de package.
+Côté F02 : synchronisation de la branche f02 depuis iteration1, implémentation de DetecteurRelation et structuration des relations dans le modèle / l'analyse.
+Suivi & réunion : présentation de l'avancement au professeur et alignement de l'équipe.
+Reste à faire : écrire et valider le Main de test de la F02 (et reporter ce reste à faire sur la doc / le Trello si besoin).

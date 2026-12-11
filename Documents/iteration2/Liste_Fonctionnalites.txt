@@ -1,0 +1,16 @@
+1. Préparation & maquette JavaFX
+1.1 : Mettre en place la maquette JavaFX de base : créer la fenêtre principale, une zone d'affichage (Pane / ScrollPane) et une barre/zone prévue pour les futures actions.
+1.2 : Vérifier l'exécution JavaFX sur tous les postes : s'assurer que le projet JavaFX compile et se lance sans souci chez les 4 membres de l'équipe.
+
+2. Génération du diagramme (F03)
+2.1 : Structurer la génération des éléments du diagramme : transformer la liste des Classe et des Relation (Heritage, Implementation, Association) en éléments graphiques / positions exploitables par la vue.
+2.2 : Définir le positionnement initial des classes : placer les boîtes de classes de façon lisible (ex. grille ou coordonnées simples) pour éviter qu'elles ne se superposent toutes au point (0,0).
+
+3. Affichage & intégration (F03)
+3.1 : Afficher les boîtes des classes dans JavaFX : montrer le nom de la classe (et éventuellement les infos de base déjà extraites) dans chaque nœud.
+3.2 : Afficher les liens des relations entre classes : tracer les liens correspondant aux relations détectées en F02 en distinguant l'héritage, l'implémentation et l'association.
+3.3 : Brancher PackageAnalyse sur la vue JavaFX : charger un package de test, récupérer les classes et relations, et vérifier l'affichage complet de bout en bout.
+
+4. Suivi & validation
+4.1 : Tester avec un package d'exemple / cas limites : vérifier que l'affichage fonctionne avec plusieurs classes, sans relation, ou avec des liens multiples.
+4.2 : Mettre à jour la doc et le rapport d'itération 2 : noter ce qui est livré, les choix faits sur la maquette et les éventuels points restants.
