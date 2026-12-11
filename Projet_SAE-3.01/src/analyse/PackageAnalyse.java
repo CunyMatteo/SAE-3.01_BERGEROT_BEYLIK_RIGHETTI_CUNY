@@ -1,6 +1,7 @@
 package analyse;
 
 import model.Classe;
+import model.Relation;
 
 import java.io.File;
 import java.net.URL;
@@ -10,6 +11,7 @@ import java.util.List;
 public class PackageAnalyse {
 
     private IntrospecteurClasse introspecteur;
+    private final List<Relation> relations = new ArrayList<>();
 
     public PackageAnalyse() {
         this.introspecteur = new IntrospecteurClasse();
@@ -60,5 +62,27 @@ public class PackageAnalyse {
 
         return classesAnalyse;
     }
+
+    /**
+     * Ajoute une relation au package analysé
+     *
+     * @param relation : la relation à ajouter dans la liste
+     */
+    public void ajouterRelation(Relation relation) {
+        relations.add(relation);
+    }
+
+    /**
+     * Retourne les relations du package analysé
+     *
+     * @return la liste des relations
+     */
+    
+    //le but de cet méthode est de retourner la liste relations
+        //=> pour ce faire j'utilise copyOf pour génerer une copie de cet liste de relations
+    public List<Relation> getRelations(){
+        return List.copyOf(relations);
+    }
+
 }
 
