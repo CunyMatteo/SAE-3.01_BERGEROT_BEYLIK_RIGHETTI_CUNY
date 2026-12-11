@@ -79,7 +79,7 @@ public class PackageAnalyse {
      */
     
     //le but de cet méthode est de retourner la liste relations
-        //=> pour ce faire j'utilise copyOf pour génerer une copie de cet liste de relations
+        //=> pour ce faire j'utilise copyOf pour empecher un objet ext de modifier la liste de relation
     public List<Relation> getRelations(){
         return List.copyOf(relations);
     }
