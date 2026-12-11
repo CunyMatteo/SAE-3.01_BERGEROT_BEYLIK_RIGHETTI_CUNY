@@ -1,16 +1,24 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Classe {
 
-    public String nom;
-    public String nature;
-    public String visibilite;
-    public List<Attribut> listeAttribut = new ArrayList<>();
-    public List<Methode> listeMethode = new ArrayList<>();
+    private String nom;
+    private String nature;
+    private String visibilite;
+    private List<Attribut> listeAttribut = new ArrayList<>();
+    private List<Methode> listeMethode = new ArrayList<>();
+    private List<Constructeur> listeConstructeur = new ArrayList<>();
 
-    public void ajouterAttirbut(Attribut atb){
+    public Classe(String visibilite, String nature, String nom){
+        this.visibilite = visibilite;
+        this.nature = nature;
+        this.nom = nom;
+    }
+
+    public void ajouterAttribut(Attribut atb){
         listeAttribut.add(atb);
     }
 
@@ -18,5 +26,8 @@ public class Classe {
         listeMethode.add(mtd);
     }
 
+    public void ajouterConstructeur(Constructeur c){
+        listeConstructeur.add(c);
+    }
 
 }

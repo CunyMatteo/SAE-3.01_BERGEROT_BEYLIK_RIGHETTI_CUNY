@@ -5,8 +5,8 @@ import java.util.List;
 
 public class Package {
 
-    public String nom;
-    public List<Classe> listeClasse = new ArrayList<>();
+    private String nom;
+    private List<Classe> listeClasse = new ArrayList<>();
 
     public Package(String nom){
         this.nom = nom;
