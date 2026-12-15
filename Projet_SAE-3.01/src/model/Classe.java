@@ -18,6 +18,10 @@ public class Classe {
         this.nom = nom;
     }
 
+    public String getNom(){
+        return nom;
+    }
+
     public void ajouterAttribut(Attribut atb){
         listeAttribut.add(atb);
     }

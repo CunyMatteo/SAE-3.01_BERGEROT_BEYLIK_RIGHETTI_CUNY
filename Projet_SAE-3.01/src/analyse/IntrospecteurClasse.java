@@ -29,7 +29,7 @@ public class IntrospecteurClasse {
         String visibiliteCls = rechercheVisibilite(modifsCls);
 
         // Creer la classe
-        Classe classe = new Classe(nomCls, natureCls, visibiliteCls);
+        Classe classe = new Classe(visibiliteCls, natureCls, nomCls);
 
         // Recuperer les attributs de la classe
         Field[] tAttribut = cls.getDeclaredFields();
