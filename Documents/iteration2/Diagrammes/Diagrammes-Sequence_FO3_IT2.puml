@@ -1,0 +1,40 @@
+@startuml
+title F03 - Générer et afficher le diagramme
+
+skinparam monochrome true
+skinparam shadowing false
+hide footbox
+
+actor Utilisateur
+participant MainApp
+participant PackageAnalyse
+participant DiagrammeVue
+participant ClasseVue
+participant RelationVue
+
+note over MainApp, PackageAnalyse
+    Le package a déjà été analysé.
+end note
+
+Utilisateur -> MainApp : lancer l'affichage
+MainApp -> DiagrammeVue : afficher(pkg)
+
+DiagrammeVue -> PackageAnalyse : getClasses()
+PackageAnalyse --> DiagrammeVue : classes
+
+loop Pour chaque classe
+    DiagrammeVue -> ClasseVue : new ClasseVue(classe)
+    DiagrammeVue -> DiagrammeVue : positionnerClasse(vue, index)
+end
+
+DiagrammeVue -> PackageAnalyse : getRelations()
+PackageAnalyse --> DiagrammeVue : relations
+
+loop Pour chaque relation
+    DiagrammeVue -> RelationVue : new RelationVue(relation, source, cible)
+end
+
+DiagrammeVue --> MainApp : affichage terminé
+MainApp --> Utilisateur : diagramme affiché
+
+@enduml

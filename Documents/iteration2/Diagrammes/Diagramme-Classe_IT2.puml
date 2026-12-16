@@ -1,0 +1,128 @@
+@startuml
+title Itération 2 - Diagramme de classes
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam ArrowColor Black
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 45
+
+hide circle
+hide empty members
+
+top to bottom direction
+
+class Main {
+    + main(args : String[]) : void
+}
+
+class MainApp #White;line:Blue {
+    + start(stage : Stage) : void
+}
+
+class PackageImporter {
+    + chargerClasses(chemin : String, nomPackage : String) : List<Class<?>>
+}
+
+class IntrospecteurClasse {
+    + analyserClasse(c : Class<?>) : Classe
+}
+
+class DetecteurRelations {
+    + detecterRelations(pkg : PackageAnalyse, classesJava : List<Class<?>>) : void
+}
+
+class DiagrammeVue #White;line:Blue {
+    + afficher(pkg : PackageAnalyse) : void
+    - positionnerClasse(vue : ClasseVue, index : int) : void
+}
+
+class ClasseVue #White;line:Blue {
+    + ClasseVue(classe : Classe)
+}
+
+class RelationVue #White;line:Blue {
+    + RelationVue(relation : Relation, source : ClasseVue, cible : ClasseVue)
+}
+
+class PackageAnalyse {
+    - nom : String
+    + ajouterClasse(c : Classe) : void
+    + rechercherClasse(nomComplet : String) : Classe
+    + ajouterRelation(r : Relation) : void
+    + getClasses() : List<Classe>
+    + getRelations() : List<Relation>
+}
+
+class Classe {
+    - nomComplet : String
+    - nature : String
+}
+
+class Attribut {
+    - nom : String
+    - visibilite : String
+    - type : String
+}
+
+class Methode {
+    - nom : String
+    - visibilite : String
+    - typeRetour : String
+}
+
+class Constructeur {
+    - visibilite : String
+}
+
+class Parametre {
+    - nom : String
+    - type : String
+}
+
+abstract class Relation {
+    - source : Classe
+    - cible : Classe
+    + getSource() : Classe
+    + getCible() : Classe
+}
+
+class Heritage
+class Implementation
+class Association
+
+' Analyse
+
+Main ..> PackageImporter
+Main ..> IntrospecteurClasse
+Main ..> DetecteurRelations
+
+DetecteurRelations ..> PackageAnalyse
+
+' Nouveautés de l'iteration 2
+
+MainApp -[#blue]-> DiagrammeVue
+DiagrammeVue -[#blue,dashed]-> PackageAnalyse
+DiagrammeVue "1" -[#blue]-> "0..*" ClasseVue
+DiagrammeVue "1" -[#blue]-> "0..*" RelationVue
+
+' Modele
+
+PackageAnalyse "1" -- "0..*" Classe
+PackageAnalyse "1" -- "0..*" Relation
+
+Classe "1" -- "0..*" Attribut
+Classe "1" -- "0..*" Methode
+Classe "1" -- "0..*" Constructeur
+
+Methode "0..1" -- "0..*" Parametre
+Constructeur "0..1" -- "0..*" Parametre
+
+Relation <|-- Heritage
+Relation <|-- Implementation
+Relation <|-- Association
+
+@enduml
