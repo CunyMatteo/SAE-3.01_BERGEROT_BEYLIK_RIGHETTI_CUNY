@@ -10,6 +10,7 @@ import model.Relation;
 public class DiagrammeVue extends Pane {
 
     public void afficher(PackageAnalyse pkg) {
+        
 
     }
 
