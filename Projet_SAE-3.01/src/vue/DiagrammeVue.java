@@ -7,8 +7,19 @@ import javafx.scene.layout.Pane;
 import model.Classe;
 import model.Relation;
 
+/**
+ * Vue permettant de générer et de positionner
+ * les éléments du diagramme de classes.
+ */
 public class DiagrammeVue extends Pane {
 
+    private Map<Classe, ClasseVue> vues = new HashMap<>();
+
+    /**
+     * Affiche les classes et les relations du package analysé.
+     *
+     * @param pkg le package analysé
+     */
     public void afficher(PackageAnalyse pkg) {
 
         getChildren().clear();
@@ -16,6 +27,7 @@ public class DiagrammeVue extends Pane {
 
         int index = 0;
 
+        // Création et positionnement des classes
         for (Classe classe : pkg.getClasses()) {
 
             ClasseVue vue = new ClasseVue(classe);
@@ -28,6 +40,8 @@ public class DiagrammeVue extends Pane {
 
             index++;
         }
+
+        // Création des relations entre les classes
         for (Relation relation : pkg.getRelations()) {
 
             ClasseVue source = vues.get(relation.getSource());
@@ -42,10 +56,21 @@ public class DiagrammeVue extends Pane {
         }
     }
 
-
-    }
-
+    /**
+     * Positionne les classes sur une grille de trois colonnes.
+     *
+     * @param vue la classe graphique à positionner
+     * @param index la position de la classe dans la liste
+     */
     private void positionnerClasse(ClasseVue vue, int index) {
 
+        int colonne = index % 3;
+        int ligne = index / 3;
+
+        int x = 30 + colonne * 260;
+        int y = 30 + ligne * 160;
+
+        vue.setLayoutX(x);
+        vue.setLayoutY(y);
     }
 }
