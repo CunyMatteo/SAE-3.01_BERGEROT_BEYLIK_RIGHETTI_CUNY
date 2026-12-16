@@ -7,10 +7,13 @@ import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 public class PackageAnalyse {
 
     private IntrospecteurClasse introspecteur;
+    private final List<Classe> classes = new ArrayList<>();
     private final List<Relation> relations = new ArrayList<>();
 
     public PackageAnalyse() {
@@ -61,6 +64,48 @@ public class PackageAnalyse {
         }
 
         return classesAnalyse;
+    }
+
+    /**
+     * Retourne les classes du package analysé.
+     *
+     * @return la liste des classes
+     */
+    public List<Classe> getClasses() {
+        return List.copyOf(classes);
+    }
+
+    /**
+     * Charge un package, analyse ses classes et détecte leurs relations.
+     *
+     * @param chemin le dossier des classes compilées
+     * @param nomPackage le package à analyser
+     */
+    public void chargerPackage(String chemin, String nomPackage) {
+
+        PackageImporter importer = new PackageImporter();
+        var classesJava = importer.chargerClasses(chemin, nomPackage);
+
+        Map<Class<?>, Classe> classesAnalysees = new LinkedHashMap<>();
+
+        classes.clear();
+        relations.clear();
+
+        // Analyse des classes
+        for (Class<?> c : classesJava) {
+            Classe classe = introspecteur.analyserClasse(c);
+            classesAnalysees.put(c, classe);
+            classes.add(classe);
+        }
+
+        // Détection des relations
+        DetecteurRelation detecteur = new DetecteurRelation();
+
+        for (Class<?> c : classesJava) {
+            relations.addAll(
+                    detecteur.detecterRelations(c, classesAnalysees)
+            );
+        }
     }
 
     /**
