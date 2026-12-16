@@ -10,7 +10,7 @@ import model.Classe;
  */
 public class ClasseVue extends VBox {
 
-    private Classe classe;
+    private final Classe classe;
 
     /**
      * Crée une boîte graphique représentant une classe.
@@ -22,12 +22,13 @@ public class ClasseVue extends VBox {
         this.classe = classe;
 
         Label nom = new Label(classe.getNom());
+        nom.setStyle("-fx-font-weight: bold;");
 
         setPrefSize(200, 100);
         setAlignment(Pos.CENTER);
 
         setStyle("-fx-border-color: black;"
-                + "-fx-background-color: lightyellow;");
+                + "-fx-background-color: white;");
 
         getChildren().add(nom);
     }
